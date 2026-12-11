@@ -108,6 +108,7 @@ static ssize_t double_tap_store(struct kobject *kobj,
 		return -EINVAL;
 
 	ts->db_wakeup = !!val;
+	schedule_work(&ts->switch_mode_work);
 	return count;
 }
 
@@ -1854,6 +1855,8 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 #endif
 #endif
 
+	INIT_WORK(&ts->switch_mode_work, nvt_switch_mode_work);
+
 #if WAKEUP_GESTURE
 	for (retry = 0; retry < (sizeof(gesture_key_array) / sizeof(gesture_key_array[0])); retry++) {
 		input_set_capability(ts->input_dev, EV_KEY, gesture_key_array[retry]);
@@ -1893,8 +1896,6 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 			NVT_LOG("request irq %d succeed\n", client->irq);
 		}
 	}
-
-	INIT_WORK(&ts->switch_mode_work, nvt_switch_mode_work);
 
 	pm_stay_awake(&client->dev);
 	nvt_lockdown_wq = alloc_workqueue("nvt_lockdown_wq", WQ_UNBOUND | WQ_MEM_RECLAIM, 1);
