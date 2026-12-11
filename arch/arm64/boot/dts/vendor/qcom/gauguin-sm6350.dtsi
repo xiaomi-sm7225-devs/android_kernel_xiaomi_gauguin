@@ -46,6 +46,7 @@
 &mdss_mdp {
 	connectors = <&sde_wb &sde_dsi &sde_rscc>;
 	clock-rate = <0 0 0 373333333 19200000 373333333>;
+	qcom,sde-intf-max-prefetch-lines = <24 24>;
 };
 
 &sde_dsi {
