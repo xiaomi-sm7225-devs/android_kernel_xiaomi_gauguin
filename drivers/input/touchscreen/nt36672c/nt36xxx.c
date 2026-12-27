@@ -2337,7 +2337,7 @@ static int nvt_drm_notifier_callback(struct notifier_block *self, unsigned long 
 	struct nvt_ts_data *ts_data =
 		container_of(self, struct nvt_ts_data, drm_notif);
 
-	if (!evdata || !evdata->data || !ts_data)
+	if (!evdata || evdata->id != 0 || !evdata->data || !ts_data)
 		return 0;
 
 	blank = evdata->data;
