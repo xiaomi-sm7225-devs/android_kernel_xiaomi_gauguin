@@ -673,5 +673,11 @@ void nvt_extra_proc_deinit(void)
 		NVT_proc_xiaomi_config_info_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_XIAOMI_CONFIG_INFO);
 	}
+
+	if (NVT_proc_xiaomi_lockdown_info_entry != NULL) {
+		remove_proc_entry(NVT_XIAOMI_LOCKDOWN_INFO, NULL);
+		NVT_proc_xiaomi_lockdown_info_entry = NULL;
+		NVT_LOG("Removed /proc/%s\n", NVT_XIAOMI_LOCKDOWN_INFO);
+	}
 }
 #endif

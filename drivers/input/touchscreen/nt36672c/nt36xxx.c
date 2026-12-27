@@ -1971,11 +1971,12 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	INIT_WORK(&ts->resume_work, nvt_resume_work);
 
 	ts->drm_notif.notifier_call = nvt_drm_notifier_callback;
-	if (active_panel &&
-		drm_panel_notifier_register(active_panel,
-			&ts->drm_notif) < 0) {
-		NVT_ERR("register notifier failed!\n");
-		goto err_register_drm_notif_failed;
+	if (active_panel) {
+		ret = drm_panel_notifier_register(active_panel, &ts->drm_notif);
+		if (ret < 0) {
+			NVT_ERR("register notifier failed!\n");
+			goto err_register_drm_notif_failed;
+		}
 	}
 
 	nvt_cmds_panel_info();
@@ -1987,8 +1988,6 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 	return 0;
 
-	if (active_panel)
-		drm_panel_notifier_unregister(active_panel, &ts->drm_notif);
 err_register_drm_notif_failed:
 	destroy_workqueue(ts->event_wq);
 err_alloc_failed:
